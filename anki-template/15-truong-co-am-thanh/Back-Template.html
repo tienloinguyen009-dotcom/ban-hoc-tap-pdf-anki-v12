@@ -1,0 +1,104 @@
+<!-- Dùng cú pháp chuẩn của Anki để giữ lại mặt trước, sau đó ngăn cách bằng đường line công nghệ để hiển thị mặt sau -->
+{{FrontSide}}
+
+<div class="card-divider"></div>
+
+<div class="future-card back-details bht-back" id="bht-back">
+
+  <!-- Dữ liệu ẩn cho JavaScript: ngân hàng luyện dịch + Thesaurus Check + quiz (JSON do AI sinh; thẻ cũ để trống → Tab 3 tự ẩn phần mới) -->
+  <div hidden><span id="bht-d-pr">{{text:Luyện tập}}</span></div>
+
+  <!-- Tabs chuyển đổi (không có JavaScript thì tự hiện đầy đủ như thiết kế cũ) -->
+  <div class="bht-tabs" role="tablist">
+    <button type="button" class="bht-tab on" data-pane="1" role="tab" title="Alt+1">Nghĩa &amp; Ví dụ</button>
+    <button type="button" class="bht-tab" data-pane="2" role="tab" title="Alt+2">Thesaurus &amp; Sắc thái</button>
+    <button type="button" class="bht-tab" data-pane="3" role="tab" title="Alt+3">Tự kiểm tra / Ghi chú</button>
+    <button type="button" class="bht-tab bht-alltab" data-pane="all" title="Alt+0">Xem tất cả</button>
+  </div>
+
+  <!-- TAB 1: Nghĩa & Ví dụ -->
+  <div class="bht-pane on" data-pane="1">
+    <!-- Phần nghĩa của từ -->
+    <div class="definition-section">
+      <div class="def-box vi-def">
+        <span class="label">VN</span>
+        <span class="content">{{Nghĩa tiếng Việt}}</span>
+      </div>
+      <div class="def-box en-def">
+        <span class="label">EN</span>
+        <span class="content">{{Nghĩa tiếng Anh}}</span>
+      </div>
+    </div>
+
+    <!-- Phần ví dụ minh họa (từ đang học được JavaScript tô nổi tự động) -->
+    <div class="examples-section">
+      <!-- Ví dụ 1 -->
+      <div class="example-item">
+        <div class="ex-number">EX 01</div>
+        <div class="ex-content">
+          <p class="example-text">{{Ví dụ 1}}</p>
+<div class="bht-snd bht-snd-ex">{{Âm thanh ví dụ}}</div>
+          <p class="example-meaning">{{Nghĩa ví dụ 1}}</p>
+        </div>
+      </div>
+
+      <!-- Ví dụ 2 -->
+      <div class="example-item">
+        <div class="ex-number">EX 02</div>
+        <div class="ex-content">
+          <p class="example-text">{{Ví dụ 2}}</p>
+<div class="bht-snd bht-snd-ex">{{Âm thanh ví dụ 2}}</div>
+          <p class="example-meaning">{{Nghĩa ví dụ 2}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Thesaurus & Sắc thái (chip bấm được) -->
+  <div class="bht-pane" data-pane="2">
+    <div class="thes-section">
+      <div class="thes-title">THESAURUS</div>
+      {{#Đồng nghĩa}}<div class="thes-row"><span class="label">≈</span><span class="thes-list">{{Đồng nghĩa}}</span></div>{{/Đồng nghĩa}}
+      {{#Trái nghĩa}}<div class="thes-row"><span class="label">≠</span><span class="thes-list">{{Trái nghĩa}}</span></div>{{/Trái nghĩa}}
+      {{#Sắc độ}}<div class="thes-row"><span class="label">◐</span><span class="thes-list shade">{{Sắc độ}}</span></div>{{/Sắc độ}}
+      <div class="bht-thes-hint">Bấm vào từng chip để xem giải nghĩa ngắn và so sánh sắc thái.</div>
+    </div>
+    <!-- Bảng đối chiếu từ mục tiêu ↔ từ gần nghĩa (JS dựng từ dữ liệu Luyện tập; cùng nguồn với Tab 3) -->
+    <div class="bht-th2" id="bht-th2"></div>
+  </div>
+
+  <!-- TAB 3: Tự kiểm tra / Ghi chú -->
+  <div class="bht-pane" data-pane="3">
+    <div class="bht-self">
+      <div class="thes-title">TỰ KIỂM TRA</div>
+      <div id="bht-typed" class="bht-typed"></div>
+
+      <!-- A + B: Luyện dịch Việt → Anh, chấm điểm đối chiếu, ngân hàng 5–6 câu theo 3 mức (JS dựng nội dung) -->
+      <div class="bht-tr" id="bht-tr"></div>
+
+      <!-- C: Kiểm tra Thesaurus & Sắc thái + Mini Nuance Quiz (JS dựng nội dung) -->
+      <div class="bht-thc" id="bht-thc"></div>
+
+      <div class="bht-sec-title bht-sec-plain">TỰ ĐÁNH GIÁ &amp; GHI CHÚ</div>
+      <div class="bht-checks">
+        <label><input type="checkbox" data-k="mean" /> Nhớ nghĩa</label>
+        <label><input type="checkbox" data-k="use" /> Nhớ cách dùng</label>
+        <label><input type="checkbox" data-k="say" /> Đọc / nghe đúng</label>
+      </div>
+      <textarea id="bht-note" class="bht-note" rows="3" placeholder="Ghi chú / tự đặt câu với từ này… (lưu trên thiết bị này)"></textarea>
+      <div class="bht-keys">Alt+1/2/3 chuyển tab · Alt+0 xem tất cả</div>
+    </div>
+  </div>
+
+  <div class="motto">«Chăm lo học hỏi là yêu mến Đức Khôn ngoan.» <i>(Kn 6,17)</i></div>
+</div>
+<script>
+/* BAN HỌC TẬP — mặt sau: khởi động tabs, tô nổi từ mục tiêu, chip thesaurus, tự kiểm tra.
+   (Phần logic nằm trong front.js vì FrontSide luôn được nạp trước; nếu vì lý do nào đó chưa nạp,
+   thẻ vẫn hiển thị đầy đủ nội dung — không có tabs.) */
+(function () {
+  "use strict";
+  try { if (window.__bht && window.__bht.initBack) window.__bht.initBack(); } catch (e) {}
+})();
+
+</script>

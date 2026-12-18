@@ -1,0 +1,56 @@
+<div class="future-card bht-card" id="bht-front">
+  <!-- Logo & Thương hiệu ở góc trái -->
+  <div class="card-header-left">
+    <div class="brand-logo-container">
+      <!-- Logo nằm trong thư mục collection.media của Anki (tự đóng gói trong file .apkg) -->
+      <img src="_brand_logo.png" alt="Brand Logo" class="brand-logo-img" />
+    </div>
+    <div class="brand-title">Ban Học Tập</div>
+  </div>
+
+  <!-- Huy hiệu phân loại trình độ -->
+  <div class="classify-badge-top">{{Classify}}</div>
+
+  <!-- Nội dung từ vựng chính -->
+  <div class="main-content">
+    <div class="vocab-container">
+      <h1 class="vocabulary" id="bht-word">{{Từ vựng}}</h1>
+    </div>
+
+    <div class="meta-info">
+      <span class="ipa">{{IPA}}</span>
+      <span class="dot">•</span>
+      <span class="pos">{{Từ loại}}</span>
+    </div>
+
+    <!-- Luyện chủ động (TÙY CHỌN — mặc định thu gọn, không làm rối màn hình chính) -->
+    <div class="bht-practice">
+      <button type="button" class="bht-pbtn" id="bht-ptoggle" aria-expanded="false" title="Alt+G">✍️ Luyện chủ động</button>
+      <div class="bht-ppanel" id="bht-ppanel" hidden>
+        <div class="bht-prow">
+          <button type="button" class="bht-pbtn" id="bht-hint-letter" title="Alt+H">🔤 Gợi ý chữ</button>
+          <button type="button" class="bht-pbtn" id="bht-hint-mean" title="Alt+N">💡 Gợi ý nghĩa</button>
+          <button type="button" class="bht-pbtn" id="bht-hide">🙈 Ẩn từ</button>
+        </div>
+        <div class="bht-mask" id="bht-mask"></div>
+        <div class="bht-prompt" id="bht-prompt"></div>
+        <input type="text" id="bht-input" class="bht-input" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Gõ lại từ rồi nhấn Enter để kiểm tra…" />
+        <div class="bht-feedback" id="bht-feedback" aria-live="polite"></div>
+        <div class="bht-keys">Alt+G mở/đóng · Alt+H gợi ý chữ · Alt+N gợi ý nghĩa · Enter kiểm tra, rồi Space để lật thẻ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gợi ý lật thẻ -->
+  <div class="card-footer">
+    <span class="flip-hint">Nhấn Space để lật thẻ ⚡</span>
+    <div class="motto">«Chăm lo học hỏi là yêu mến Đức Khôn ngoan.» <i>(Kn 6,17)</i></div>
+  </div>
+
+  <!-- Dữ liệu ẩn cho JavaScript (luôn ở trong thẻ, không hiển thị) -->
+  <div hidden>
+    <span id="bht-d-term">{{text:Từ vựng}}</span>
+    <span id="bht-d-vi">{{text:Nghĩa tiếng Việt}}</span>
+  </div>
+</div>
+<!--BHT_FRONT_JS-->
